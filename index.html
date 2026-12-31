@@ -6,15 +6,12 @@
 body{font-family:Arial;margin:0;background:#f4f1ea}
 .header{background:#14213d;color:#fff;text-align:center;padding:20px}
 .header img{width:110px;height:110px;object-fit:contain;border-radius:50%;background:#fff}
-.header h1{margin:5px;font-size:28px}
-.header p{color:#c9a227;margin:5px}
+.header h1{margin:5px;font-size:28px}.header p{color:#c9a227;margin:5px}
 .card{background:#fff;margin:10px;padding:15px;border-radius:10px}
 label{font-weight:bold;font-size:14px}
 input,select,textarea,button{width:100%;padding:12px;margin:5px 0 12px;box-sizing:border-box;font-size:16px}
 button{background:#14213d;color:#fff;border:0;border-radius:8px;font-weight:bold}
-.verde{background:#1a7f37}
-.saldo{color:#c00;font-weight:bold;font-size:20px}
-.ok{color:green;font-weight:bold}
+.verde{background:#1a7f37}.saldo{color:#c00;font-weight:bold;font-size:20px}.ok{color:green;font-weight:bold}
 #comprobante{display:none;background:#fff;margin:10px;padding:20px;border:2px dashed #14213d}
 @media print{body *{display:none}#comprobante,#comprobante *{display:block}}
 </style></head><body>
@@ -24,56 +21,28 @@ button{background:#14213d;color:#fff;border:0;border-radius:8px;font-weight:bold
 <label>Telefono</label><input id="telefono" type="tel">
 <label>Fecha de recibido</label><input id="recibido" type="date">
 <label>Tipo de prenda</label>
-<select id="tipo" onchange="cambiar()">
-<option value="completo">Traje completo</option>
-<option value="saco">Solo saco</option>
-<option value="pantalon">Solo pantalon</option>
-<option value="arreglo">Arreglo</option>
-</select>
+<select id="tipo" onchange="cambiar()"><option value="completo">Traje completo</option><option value="saco">Solo saco</option><option value="pantalon">Solo pantalon</option><option value="arreglo">Arreglo</option></select>
 <div id="opSaco"><h3>Medidas del saco</h3>
-<label>Largo</label><input id="sLargo" type="number">
-<label>Talles</label><input id="sTalles" type="number">
-<label>Mangas</label><input id="sMangas" type="number">
-<label>Pecho</label><input id="sPecho" type="number">
-<label>Cintura</label><input id="sCintura" type="number">
-<label>Puno</label><input id="sPuno" type="number">
-</div>
+<label>Largo</label><input id="sLargo" type="number"><label>Talles</label><input id="sTalles" type="number"><label>Mangas</label><input id="sMangas" type="number"><label>Pecho</label><input id="sPecho" type="number"><label>Cintura</label><input id="sCintura" type="number"><label>Puno</label><input id="sPuno" type="number"></div>
 <div id="opPantalon"><h3>Medidas del pantalon</h3>
-<label>Altura</label><input id="pAltura" type="number">
-<label>Cintura</label><input id="pCintura" type="number">
-<label>Rodilla</label><input id="pRodilla" type="number">
-<label>Ruedo</label><input id="pRuedo" type="number">
-<label>Tiro</label><input id="pTiro" type="number">
-<label>Caderas</label><input id="pCaderas" type="number">
-</div>
+<label>Altura</label><input id="pAltura" type="number"><label>Cintura</label><input id="pCintura" type="number"><label>Rodilla</label><input id="pRodilla" type="number"><label>Ruedo</label><input id="pRuedo" type="number"><label>Tiro</label><input id="pTiro" type="number"><label>Caderas</label><input id="pCaderas" type="number"></div>
 <label>Estilo</label><textarea id="estilo" rows="4"></textarea>
 <label>Fecha de entrega</label><input id="entrega" type="date">
-<label>Precio total Q</label><input id="precio" type="number" oninput="calc()">
-<label>Anticipo Q</label><input id="anticipo" type="number" oninput="calc()">
+<label>Precio total Q</label><input id="precio" type="number">
+<label>Anticipo Q</label><input id="anticipo" type="number">
 <p class="saldo" id="saldoTxt">Saldo pendiente: Q0</p>
 <label>Notas</label><textarea id="notas"></textarea>
-<button onclick="guardar()">GUARDAR CLIENTE</button>
-</div>
+<button onclick="guardar()">GUARDAR CLIENTE</button></div>
 <div id="comprobante"></div>
 <div class="card"><h2>Clientes guardados</h2>
-<input id="buscar" placeholder="Buscar por nombre o telefono" oninput="ver()">
-<div id="lista"></div></div>
+<input id="buscar" placeholder="Buscar por nombre o telefono" oninput="ver()"><div id="lista"></div></div>
 <script>
 function v(id){return document.getElementById(id).value;}
-function calc(){var s=(Number(v('precio'))||0)-(Number(v('anticipo'))||0);document.getElementById('saldoTxt').innerHTML='Saldo pendiente: Q'+s;}
-function cambiar(){var t=v('tipo');
-document.getElementById('opSaco').style.display=(t=='completo'||t=='saco')?'block':'none';
-document.getElementById('opPantalon').style.display=(t=='completo'||t=='pantalon')?'block':'none';}
-function guardar(){
-if(!v('nombre')){alert('Pone el nombre');return;}
-var c={nombre:v('nombre'),telefono:v('telefono'),recibido:v('recibido'),tipo:v('tipo'),
-saco:'Largo '+v('sLargo')+', Talles '+v('sTalles')+', Mangas '+v('sMangas')+', Pecho '+v('sPecho')+', Cintura '+v('sCintura')+', Puno '+v('sPuno'),
-pantalon:'Altura '+v('pAltura')+', Cintura '+v('pCintura')+', Rodilla '+v('pRodilla')+', Ruedo '+v('pRuedo')+', Tiro '+v('pTiro')+', Caderas '+v('pCaderas'),
-estilo:v('estilo'),entrega:v('entrega'),precio:Number(v('precio'))||0,anticipo:Number(v('anticipo'))||0,notas:v('notas')};
-var datos=JSON.parse(localStorage.getItem('clientes2')||'[]');
-datos.push(c);localStorage.setItem('clientes2',JSON.stringify(datos));
-alert('Cliente guardado');ver();comprobante(datos.length-1);}
-function comprobante(i){
-var c=JSON.parse(localStorage.getItem('clientes2')||'[]')[i];var s=c.precio-c.anticipo;
-var d=document.getElementById('comprobante');d.style.display='block';
-d.innerHTML='<center>
+function calc(){var s=(parseFloat(v('precio'))||0)-(parseFloat(v('anticipo'))||0);document.getElementById('saldoTxt').innerHTML='Saldo pendiente: Q'+s;}
+setInterval(calc,500);
+function cambiar(){var t=v('tipo');document.getElementById('opSaco').style.display=(t=='completo'||t=='saco')?'block':'none';document.getElementById('opPantalon').style.display=(t=='completo'||t=='pantalon')?'block':'none';}
+function guardar(){if(!v('nombre')){alert('Pone el nombre');return;}
+var c={nombre:v('nombre'),telefono:v('telefono'),recibido:v('recibido'),tipo:v('tipo'),saco:'Largo '+v('sLargo')+', Talles '+v('sTalles')+', Mangas '+v('sMangas')+', Pecho '+v('sPecho')+', Cintura '+v('sCintura')+', Puno '+v('sPuno'),pantalon:'Altura '+v('pAltura')+', Cintura '+v('pCintura')+', Rodilla '+v('pRodilla')+', Ruedo '+v('pRuedo')+', Tiro '+v('pTiro')+', Caderas '+v('pCaderas'),estilo:v('estilo'),entrega:v('entrega'),precio:parseFloat(v('precio'))||0,anticipo:parseFloat(v('anticipo'))||0,notas:v('notas')};
+var datos=JSON.parse(localStorage.getItem('clientes2')||'[]');datos.push(c);localStorage.setItem('clientes2',JSON.stringify(datos));alert('Cliente guardado');ver();comprobante(datos.length-1);}
+function comprobante(i){var c=JSON.parse(localStorage.getItem('clientes2')||'[]')[i];var s=c.precio-c.anticipo;var d=document.getElementById('comprobante');d.style.display='block';
+d.innerHTML='<center><img src="logo.png" style="width:90px" onerror="this.style.display=\'none\'"><h2>SASTRERIA LA MODA</h2><p>Comprobante</p></center>Cliente: <b>'+c.nombre+'</b><br>Telefono: '+c.telefono+'<br>Fecha de recibido: '+(c.recibido||'')+'<br>Prenda: '+c.tipo+'<br>Estilo: '+c.estilo+'<br>Fecha de entrega: '+c.entrega+'<hr>Precio total: Q'+c.precio+'<br>Anticipo: Q'+c.anticipo+'<br><b>Saldo
