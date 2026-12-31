@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sastrería La Moda</title>
+<style>
+body{font-family:Arial;margin:0;background:#f4f1ea;padding:15px}
+.header{background:#14213d;color:#fff;text-align:center;padding:20px 10px;border-radius:12px;border-bottom:5px solid #c9a227;margin-bottom:15px}
+.header h1{margin:0;font-size:30px;letter-spacing:1px}
+.header p{margin:5px 0 0;color:#c9a227;font-weight:bold}
+label{font-size:14px;font-weight:bold;color:#14213d}
+input,textarea,select,button{width:100%;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;font-size:16px}
+button{background:#14213d;color:#fff;border:0;font-weight:bold}
+.card{background:#fff;padding:15px;margin:10px 0;border-radius:10px;box-shadow:0 2px 5px #ccc;border-left:6px solid #c9a227}
+.saldo{color:#c00;font-weight:bold}.ok{color:green;font-weight:bold}
+.vencido{color:#fff;background:#c00;padding:3px 8px;border-radius:6px;font-weight:bold}
+a{color:green;font-weight:bold;text-decoration:none}.del{background:#c00}
+</style></head><body>
+<div class="header">
+  <h1>🧵 SASTRERÍA LA MODA</h1>
+  <p>Registro de Clientes</p>
+</div>
+<input id="buscar" placeholder="🔍 Buscar por nombre o teléfono" oninput="ver()">
+<input id="nombre" placeholder="Nombre del cliente">
+<input id="tel" type="tel" placeholder="Teléfono">
+<label>Tipo de trabajo</label>
+<select id="tipo" onchange="cambiar()">
+  <option value="Solo pantalon">1. Solo pantalón</option>
+  <option value="Solo saco">2. Solo saco</option>
+  <option value="Traje completo">3. Traje completo</option>
+</select>
+<div id="opPantalon">
+  <label>👖 Pantalón</label>
+  <textarea id="medPantalon" placeholder="Medidas de pantalón: cintura, cadera, tiro, largo, ruedo..."></textarea>
+  <input id="estPantalon" placeholder="Estilo de pantalón">
+</div>
+<div id="opSaco" style="display:none">
+  <label>🧥 Saco</label>
+  <textarea id="medSaco" placeholder="Medidas de saco: pecho, cintura, hombro, manga, largo..."></textarea>
