@@ -5,19 +5,24 @@
 <style>
 body{font-family:Arial;margin:0;background:#f4f1ea}
 .header{background:#14213d;color:#fff;text-align:center;padding:20px}
-.header h1{margin:0;font-size:28px}
+.header img{width:110px;height:110px;object-fit:contain;border-radius:50%;background:#fff}
+.header h1{margin:5px;font-size:28px}
 .header p{color:#c9a227;margin:5px}
 .card{background:#fff;margin:10px;padding:15px;border-radius:10px}
 label{font-weight:bold;font-size:14px}
 input,select,textarea,button{width:100%;padding:12px;margin:5px 0 12px;box-sizing:border-box;font-size:16px}
 button{background:#14213d;color:#fff;border:0;border-radius:8px;font-weight:bold}
-.saldo{color:#c00;font-weight:bold}
+.verde{background:#1a7f37}
+.saldo{color:#c00;font-weight:bold;font-size:20px}
 .ok{color:green;font-weight:bold}
+#comprobante{display:none;background:#fff;margin:10px;padding:20px;border:2px dashed #14213d}
+@media print{body *{display:none}#comprobante,#comprobante *{display:block}}
 </style></head><body>
-<div class="header"><h1>SASTRERIA LA MODA</h1><p>Registro de Clientes</p></div>
+<div class="header"><img src="logo.png" onerror="this.style.display='none'"><h1>SASTRERIA LA MODA</h1><p>Registro de Clientes</p></div>
 <div class="card">
 <label>Nombre del cliente</label><input id="nombre">
 <label>Telefono</label><input id="telefono" type="tel">
+<label>Fecha de recibido</label><input id="recibido" type="date">
 <label>Tipo de prenda</label>
 <select id="tipo" onchange="cambiar()">
 <option value="completo">Traje completo</option>
@@ -41,46 +46,34 @@ button{background:#14213d;color:#fff;border:0;border-radius:8px;font-weight:bold
 <label>Tiro</label><input id="pTiro" type="number">
 <label>Caderas</label><input id="pCaderas" type="number">
 </div>
-<label>Estilo</label><textarea id="estilo" rows="4" placeholder="Escribi aqui el estilo del saco y del pantalon"></textarea>
+<label>Estilo</label><textarea id="estilo" rows="4"></textarea>
 <label>Fecha de entrega</label><input id="entrega" type="date">
-<label>Precio total Q</label><input id="precio" type="number">
-<label>Anticipo Q</label><input id="anticipo" type="number">
+<label>Precio total Q</label><input id="precio" type="number" oninput="calc()">
+<label>Anticipo Q</label><input id="anticipo" type="number" oninput="calc()">
+<p class="saldo" id="saldoTxt">Saldo pendiente: Q0</p>
 <label>Notas</label><textarea id="notas"></textarea>
 <button onclick="guardar()">GUARDAR CLIENTE</button>
 </div>
+<div id="comprobante"></div>
 <div class="card"><h2>Clientes guardados</h2>
 <input id="buscar" placeholder="Buscar por nombre o telefono" oninput="ver()">
 <div id="lista"></div></div>
 <script>
 function v(id){return document.getElementById(id).value;}
-function cambiar(){
-var t=v('tipo');
+function calc(){var s=(Number(v('precio'))||0)-(Number(v('anticipo'))||0);document.getElementById('saldoTxt').innerHTML='Saldo pendiente: Q'+s;}
+function cambiar(){var t=v('tipo');
 document.getElementById('opSaco').style.display=(t=='completo'||t=='saco')?'block':'none';
-document.getElementById('opPantalon').style.display=(t=='completo'||t=='pantalon')?'block':'none';
-}
+document.getElementById('opPantalon').style.display=(t=='completo'||t=='pantalon')?'block':'none';}
 function guardar(){
 if(!v('nombre')){alert('Pone el nombre');return;}
-var c={nombre:v('nombre'),telefono:v('telefono'),tipo:v('tipo'),
+var c={nombre:v('nombre'),telefono:v('telefono'),recibido:v('recibido'),tipo:v('tipo'),
 saco:'Largo '+v('sLargo')+', Talles '+v('sTalles')+', Mangas '+v('sMangas')+', Pecho '+v('sPecho')+', Cintura '+v('sCintura')+', Puno '+v('sPuno'),
 pantalon:'Altura '+v('pAltura')+', Cintura '+v('pCintura')+', Rodilla '+v('pRodilla')+', Ruedo '+v('pRuedo')+', Tiro '+v('pTiro')+', Caderas '+v('pCaderas'),
 estilo:v('estilo'),entrega:v('entrega'),precio:Number(v('precio'))||0,anticipo:Number(v('anticipo'))||0,notas:v('notas')};
 var datos=JSON.parse(localStorage.getItem('clientes2')||'[]');
-datos.push(c);
-localStorage.setItem('clientes2',JSON.stringify(datos));
-alert('Cliente guardado');
-ver();
-}
-function ver(){
-var datos=JSON.parse(localStorage.getItem('clientes2')||'[]');
-var q=v('buscar').toLowerCase();
-var h='';
-for(var i=0;i<datos.length;i++){
-var c=datos[i];
-if(q && c.nombre.toLowerCase().indexOf(q)==-1 && c.telefono.indexOf(q)==-1){continue;}
-var saldo=c.precio-c.anticipo;
-h+='<div class="card"><b>'+c.nombre+'</b><br>Tel: '+c.telefono+'<br>Prenda: '+c.tipo+'<br>Saco: '+c.saco+'<br>Pantalon: '+c.pantalon+'<br>Estilo: '+c.estilo+'<br>Entrega: '+c.entrega+'<br>Precio: Q'+c.precio+' Anticipo: Q'+c.anticipo+'<br><span class="'+(saldo>0?'saldo':'ok')+'">Saldo: Q'+saldo+'</span><br>'+c.notas+'</div>';
-}
-document.getElementById('lista').innerHTML=h||'No se encontro ningun cliente';
-}
-cambiar();ver();
-</script></body></html>
+datos.push(c);localStorage.setItem('clientes2',JSON.stringify(datos));
+alert('Cliente guardado');ver();comprobante(datos.length-1);}
+function comprobante(i){
+var c=JSON.parse(localStorage.getItem('clientes2')||'[]')[i];var s=c.precio-c.anticipo;
+var d=document.getElementById('comprobante');d.style.display='block';
+d.innerHTML='<center>
