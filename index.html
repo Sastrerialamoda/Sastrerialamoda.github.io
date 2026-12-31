@@ -41,4 +41,14 @@ function calc(){var s=(parseFloat(v('precio'))||0)-(parseFloat(v('anticipo'))||0
 function cambiar(){var t=v('tipo');document.getElementById('opSaco').style.display=(t=='completo'||t=='saco')?'block':'none';document.getElementById('opPantalon').style.display=(t=='completo'||t=='pantalon')?'block':'none';}
 function guardar(){if(!v('nombre')){alert('Pone el nombre');return;}
 var c={nombre:v('nombre'),telefono:v('telefono'),recibido:v('recibido'),tipo:v('tipo'),saco:'Largo '+v('sLargo')+', Talles '+v('sTalles')+', Mangas '+v('sMangas')+', Pecho '+v('sPecho')+', Cintura '+v('sCintura')+', Puno '+v('sPuno'),pantalon:'Altura '+v('pAltura')+', Cintura '+v('pCintura')+', Rodilla '+v('pRodilla')+', Ruedo '+v('pRuedo')+', Tiro '+v('pTiro')+', Caderas '+v('pCaderas'),estilo:v('estilo'),entrega:v('entrega'),precio:parseFloat(v('precio'))||0,anticipo:parseFloat(v('anticipo'))||0,notas:v('notas')};
-var datos=JSON.parse(localStorage.getItem('clientes2')
+var datos=JSON.parse(localStorage.getItem('clientes2')||'[]');datos.push(c);localStorage.setItem('clientes2',JSON.stringify(datos));alert('Cliente guardado');ver();comprobante(datos.length-1);}
+function comprobante(i){var c=JSON.parse(localStorage.getItem('clientes2')||'[]')[i];var s=c.precio-c.anticipo;var d=document.getElementById('comprobante');d.style.display='block';
+d.innerHTML='<center><h2>SASTRERIA LA MODA</h2><p>Comprobante</p></center>Cliente: <b>'+c.nombre+'</b><br>Telefono: '+c.telefono+'<br>Fecha de recibido: '+(c.recibido||'')+'<br>Prenda: '+c.tipo+'<br>Estilo: '+c.estilo+'<br>Fecha de entrega: '+c.entrega+'<hr>Precio total: Q'+c.precio+'<br>Anticipo: Q'+c.anticipo+'<br><b>Saldo pendiente: Q'+s+'</b><br><br><button onclick="window.print()">IMPRIMIR / GUARDAR PDF</button>';d.scrollIntoView();}
+function ver(){var datos=[];try{datos=JSON.parse(localStorage.getItem('clientes2')||'[]');}catch(e){}var q=v('buscar').toLowerCase();var h='';
+for(var i=0;i<datos.length;i++){var c=datos[i];if(q && (c.nombre||'').toLowerCase().indexOf(q)==-1 && (c.telefono||'').indexOf(q)==-1){continue;}var saldo=(c.precio||0)-(c.anticipo||0);
+h+='<div class="card"><b>'+c.nombre+'</b><br>Tel: '+c.telefono+'<br>Recibido: '+(c.recibido||'')+'<br>Prenda: '+c.tipo+'<br>Saco: '+c.saco+'<br>Pantalon: '+c.pantalon+'<br>Estilo: '+c.estilo+'<br>Entrega: '+c.entrega+'<br>Precio: Q'+c.precio+' Anticipo: Q'+c.anticipo+'<br><span class="'+(saldo>0?'saldo':'ok')+'">Saldo: Q'+saldo+'</span><br>'+(c.notas||'')+'<button class="verde" onclick="comprobante('+i+')">VER COMPROBANTE</button></div>';}
+document.getElementById('lista').innerHTML=h||'No se encontro ningun cliente';}
+cambiar();setInterval(calc,500);
+var r=document.getElementById('recibido');if(r){r.value=new Date().toISOString().slice(0,10);}
+ver();
+</script></body></html>
