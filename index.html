@@ -123,6 +123,39 @@ if(!(c.nombre+' '+c.telefono).toLowerCase().includes(q))return;
 h+='<div class="card"><b>'+c.nombre+'</b> - '+c.tipo+'<br>📞 '+c.telefono+' <a href="https://wa.me/502'+c.telefono+'">WhatsApp</a><br>'+c.medidas+'<br>'+(c.notas||'')+'<br>Ingreso: '+c.ingreso+' | Entrega: <b>'+c.entrega+'</b><br>Total: Q'+c.total+' | Anticipo: Q'+c.anticipo+' | <b>Saldo: Q'+(c.total-c.anticipo)+'</b><button onclick="comprobante('+i+')">🧾 Ver comprobante</button><button class="abono" onclick="abonar('+i+')">Agregar abono</button><button class="del" onclick="borrar('+i+')">Borrar</button></div>';
 });
 document.getElementById('lista').innerHTML=h;
-}document.getElementById('ingreso').value=new Date().toISOString().slice(0,10);
+}function comprobanteImg(i){
+var c=clientes[i];
+var lineas=[
+'------------------------------',
+'Cliente: '+c.nombre,
+'Teléfono: '+c.telefono,
+'Prenda: '+c.tipo,
+'Ingreso: '+c.ingreso,
+'Entrega: '+c.entrega,
+'------------------------------',
+'Total: Q'+c.total,
+'Anticipo: Q'+c.anticipo,
+'SALDO: Q'+(c.total-c.anticipo),
+'------------------------------',
+'Gracias por su preferencia'
+];
+var cv=document.createElement('canvas');
+cv.width=800;cv.height=140+lineas.length*42;
+var x=cv.getContext('2d');
+x.fillStyle='#ffffff';x.fillRect(0,0,cv.width,cv.height);
+x.fillStyle='#14213d';x.fillRect(0,0,cv.width,90);
+x.fillStyle='#ffffff';x.font='bold 38px Arial';x.textAlign='center';
+x.fillText('SASTRERÍA LA MODA',400,58);
+x.textAlign='left';x.fillStyle='#000';
+lineas.forEach(function(t,n){
+if(t.indexOf('SALDO')==0)x.font='bold 32px Arial';else x.font='28px Arial';
+x.fillText(t,50,150+n*42);
+});
+var a=document.createElement('a');
+a.download='comprobante-'+c.nombre+'.png';
+a.href=cv.toDataURL('image/png');
+a.click();
+alert('Imagen guardada en tus descargas');
+}comprobante=comprobanteImg;document.getElementById('ingreso').value=new Date().toISOString().slice(0,10);
 dibujarMedidas();mostrar();
 </script></body></html>
