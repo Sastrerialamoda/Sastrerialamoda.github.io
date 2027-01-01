@@ -11,3 +11,89 @@ input,textarea,select,button{width:100%;padding:12px;margin:4px 0 10px;border:1p
 button{background:#c9a227;color:#000;border:0;font-weight:bold}
 .fila{display:flex;gap:8px}.fila div{flex:1}
 .card{background:#1e293b;padding:15px;margin:10px 0;border-radius:10px;border-left:6px solid #c9a227
+.del{background:#c00;color:#fff}.abono{background:#2563eb;color:#fff}
+a{color:#25d366;font-weight:bold;text-decoration:none}
+</style></head><body>
+<h1>🧵 SASTRERÍA LA MODA</h1>
+<input id="buscar" placeholder="🔍 Buscar por nombre o teléfono" oninput="mostrar()">
+<input id="nombre" placeholder="Nombre del cliente">
+<input id="telefono" type="tel" placeholder="Teléfono">
+<label>Tipo de prenda</label>
+<select id="tipo" onchange="dibujarMedidas()">
+<option>Solo pantalon</option>
+<option>Solo saco</option>
+<option>Traje completo</option>
+</select>
+<div id="medidas"></div>
+<textarea id="notas" placeholder="Notas / estilo"></textarea>
+<label>Fecha de ingreso</label><input id="ingreso" type="date">
+<label>Fecha de entrega</label><input id="entrega" type="date">
+<input id="total" type="number" placeholder="Total Q" oninput="saldo()">
+<input id="anticipo" type="number" placeholder="Anticipo Q" oninput="saldo()">
+<p>Saldo: Q<b id="saldoTxt">0</b></p>
+<button onclick="guardarCliente()">Guardar cliente</button>
+<div id="lista"></div>
+<script>
+var clientes=JSON.parse(localStorage.getItem('clientes')||'[]');
+var camposP=['Altura','Cintura','Cadera','Muslo','Rodilla','Bota'];
+var camposS=['Largo','Talles','Mangas','Pecho','Cintura','Puño'];
+function v(id){return document.getElementById(id).value}
+function dibujarMedidas(){
+var tipo=v('tipo'),h='';
+function bloque(titulo,campos,prefijo){
+h+='<h2>'+titulo+'</h2>';
+for(var i=0;i<campos.length;i+=3){
+h+='<div class="fila">';
+for(var j=i;j<i+3;j++){
+h+='<div><label>'+campos[j]+'</label><input id="'+prefijo+j+'" type="number"></div>';
+}
+h+='</div>';
+}
+}
+if(tipo!='Solo saco') bloque('Medidas del pantalon',camposP,'p');
+if(tipo!='Solo pantalon') bloque('Medidas del saco',camposS,'s');
+document.getElementById('medidas').innerHTML=h;
+}
+function saldo(){document.getElementById('saldoTxt').textContent=(+v('total')||0)-(+v('anticipo')||0)}
+function leerMedidas(){
+var tipo=v('tipo'),m=[];
+function leer(campos,prefijo,titulo){
+var parte=[];
+for(var i=0;i<campos.length;i++){
+var e=document.getElementById(prefijo+i);
+if(e&&e.value) parte.push(campos[i]+': '+e.value);
+}
+if(parte.length) m.push(titulo+' '+parte.join(', '));
+}
+if(tipo!='Solo saco') leer(camposP,'p','👖 Pantalon:');
+if(tipo!='Solo pantalon') leer(camposS,'s','🧥 Saco:');
+return m.join('<br>');
+}
+function guardarCliente(){
+if(!v('nombre')){alert('Escribí el nombre');return}
+clientes.push({tipo:v('tipo'),nombre:v('nombre'),telefono:v('telefono'),medidas:leerMedidas(),notas:v('notas'),total:+v('total')||0,anticipo:+v('anticipo')||0,ingreso:v('ingreso'),entrega:v('entrega')});
+localStorage.setItem('clientes',JSON.stringify(clientes));
+alert('Cliente guardado');mostrar();
+}
+function abonar(i){
+var a=+prompt('¿Cuánto abona? Q');if(!a)return;
+clientes[i].anticipo+=a;
+localStorage.setItem('clientes',JSON.stringify(clientes));mostrar();
+}
+function borrar(i){
+if(confirm('¿Borrar este cliente?')){
+clientes.splice(i,1);
+localStorage.setItem('clientes',JSON.stringify(clientes));mostrar();
+}
+}
+function mostrar(){
+var q=(v('buscar')||'').toLowerCase(),h='';
+clientes.forEach(function(c,i){
+if(!(c.nombre+' '+c.telefono).toLowerCase().includes(q))return;
+h+='<div class="card"><b>'+c.nombre+'</b> - '+c.tipo+'<br>📞 '+c.telefono+' <a href="https://wa.me/502'+c.telefono+'">WhatsApp</a><br>'+c.medidas+'<br>'+(c.notas||'')+'<br>Ingreso: '+c.ingreso+' | Entrega: <b>'+c.entrega+'</b><br>Total: Q'+c.total+' | Anticipo: Q'+c.anticipo+' | <b>Saldo: Q'+(c.total-c.anticipo)+'</b><button class="abono" onclick="abonar('+i+')">Agregar abono</button><button class="del" onclick="borrar('+i+')">Borrar</button></div>';
+});
+document.getElementById('lista').innerHTML=h;
+}
+document.getElementById('ingreso').value=new Date().toISOString().slice(0,10);
+dibujarMedidas();mostrar();
+</script></body></html>
