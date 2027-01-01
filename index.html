@@ -94,6 +94,35 @@ h+='<div class="card"><b>'+c.nombre+'</b> - '+c.tipo+'<br>📞 '+c.telefono+' <a
 });
 document.getElementById('lista').innerHTML=h;
 }
-document.getElementById('ingreso').value=new Date().toISOString().slice(0,10);
+function comprobante(i){
+var c=clientes[i];
+var texto='🧵 SASTRERÍA LA MODA\n'+
+'--------------------------\n'+
+'Cliente: '+c.nombre+'\n'+
+'Teléfono: '+c.telefono+'\n'+
+'Prenda: '+c.tipo+'\n'+
+c.medidas.replace(/<br>/g,'\n')+'\n'+
+'Notas: '+(c.notas||'')+'\n'+
+'Ingreso: '+c.ingreso+'\n'+
+'Entrega: '+c.entrega+'\n'+
+'--------------------------\n'+
+'Total: Q'+c.total+'\n'+
+'Anticipo: Q'+c.anticipo+'\n'+
+'SALDO: Q'+(c.total-c.anticipo)+'\n'+
+'--------------------------\n'+
+'Gracias por su preferencia 🙏';
+var w=window.open('','_blank');
+w.document.write('<pre style="font-size:18px;font-family:Arial;white-space:pre-wrap">'+texto+'</pre>'+
+'<a style="display:block;background:#25d366;color:#fff;padding:15px;text-align:center;font-size:18px;text-decoration:none;border-radius:8px" href="https://wa.me/502'+c.telefono+'?text='+encodeURIComponent(texto)+'">Enviar por WhatsApp</a><br>'+
+'<button style="width:100%;padding:15px;font-size:18px" onclick="window.print()">Imprimir comprobante</button>');
+}
+function mostrar(){
+var q=(v('buscar')||'').toLowerCase(),h='';
+clientes.forEach(function(c,i){
+if(!(c.nombre+' '+c.telefono).toLowerCase().includes(q))return;
+h+='<div class="card"><b>'+c.nombre+'</b> - '+c.tipo+'<br>📞 '+c.telefono+' <a href="https://wa.me/502'+c.telefono+'">WhatsApp</a><br>'+c.medidas+'<br>'+(c.notas||'')+'<br>Ingreso: '+c.ingreso+' | Entrega: <b>'+c.entrega+'</b><br>Total: Q'+c.total+' | Anticipo: Q'+c.anticipo+' | <b>Saldo: Q'+(c.total-c.anticipo)+'</b><button onclick="comprobante('+i+')">🧾 Ver comprobante</button><button class="abono" onclick="abonar('+i+')">Agregar abono</button><button class="del" onclick="borrar('+i+')">Borrar</button></div>';
+});
+document.getElementById('lista').innerHTML=h;
+}document.getElementById('ingreso').value=new Date().toISOString().slice(0,10);
 dibujarMedidas();mostrar();
 </script></body></html>
