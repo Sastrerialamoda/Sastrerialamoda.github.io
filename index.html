@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sastrería La Moda</title>
-<style>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#14213d"><style>
 body{font-family:Arial;margin:0;background:#0b1220;color:#fff;padding:15px}
 h1{text-align:center;color:#c9a227;margin:5px}
 h2{color:#c9a227;font-size:18px;margin:15px 0 5px}
@@ -156,6 +156,6 @@ a.download='comprobante-'+c.nombre+'.png';
 a.href=cv.toDataURL('image/png');
 a.click();
 alert('Imagen guardada en tus descargas');
-}comprobante=comprobanteImg;document.getElementById('ingreso').value=new Date().toISOString().slice(0,10);
+}if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');comprobante=comprobanteImg;document.getElementById('ingreso').value=new Date().toISOString().slice(0,10);
 dibujarMedidas();mostrar();
 </script></body></html>
